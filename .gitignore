@@ -1,0 +1,5 @@
+.build/
+dist/
+Beacon/build/
+.DS_Store
+.swiftpm/

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+base=$(cd "$(dirname "$0")" && pwd)
+export AGENT_BEACON_COMMAND="$base/agent-beacon"
+export AGENT_BEACON_HOME="$HOME/Library/Application Support/MagHue/Beacon"
+if [ "${1:-}" = run ]; then
+  exec /usr/bin/ruby "$base/bin/caps-lock.rb"
+fi
+exec /usr/bin/ruby "$base/bin/agent-beacon.rb" "$@"
